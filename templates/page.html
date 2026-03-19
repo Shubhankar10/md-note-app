@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_name }} — Notes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="workspace-name">
+        <span class="ws-icon">◈</span>
+        <span>My Workspace</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Collapse sidebar">‹</button>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Pages</div>
+      <ul class="page-list" id="pageList">
+        {% for p in pages %}
+        <li class="page-item {% if p == page_name %}active{% endif %}" data-page="{{ p }}">
+          <a href="/page/{{ p }}">
+            <span class="page-icon">{% if p == 'Home' %}⌂{% else %}◻{% endif %}</span>
+            <span class="page-label">{{ p }}</span>
+          </a>
+          {% if p != 'Home' %}
+          <button class="delete-page-btn" data-page="{{ p }}" title="Delete">×</button>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="new-page-sidebar-btn" id="newPageSidebarBtn">＋ New page</button>
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <div class="topbar">
+      <button class="open-sidebar-btn" id="openSidebarBtn" style="display:none;">☰</button>
+      <div class="breadcrumb">
+        <span class="bc-workspace">My Workspace</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-page">{{ page_name }}</span>
+      </div>
+    </div>
+    <div class="page-view">
+      <div class="blocks-container" id="blocksContainer" data-page="{{ page_name }}"></div>
+    </div>
+  </main>
+
+  <div class="slash-menu" id="slashMenu" style="display:none;">
+    <div class="slash-menu-header">Commands</div>
+    <ul class="slash-list" id="slashList"></ul>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" style="display:none;">
+    <div class="modal">
+      <div class="modal-title">Create new page</div>
+      <input class="modal-input" id="modalInput" type="text" placeholder="Page name…" />
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" id="modalCancel">Cancel</button>
+        <button class="btn-modal-create" id="modalCreate">Create</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_NAME   = {{ page_name | tojson }};
+    window.RAW_CONTENT = {{ raw_content | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+</body>
+</html>
